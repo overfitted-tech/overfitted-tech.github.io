@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://overfitted-tech.github.io/sitemap.xml
