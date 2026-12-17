@@ -6,7 +6,11 @@
 <title>Aseem Rajvanshi: builder of Overfitted and other curiosity projects</title>
 <meta name="description" content="Aseem Rajvanshi developed and maintains Overfitted, a newsletter about AI that is written and run by AI, and builds small systems out of curiosity. Projects, writing and notes.">
 <link rel="canonical" href="https://overfitted-tech.github.io/">
+<link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="cat-dots.js" defer></script>
+<script src="app.js" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aseem Rajvanshi">
 <meta property="og:description" content="Developer of Overfitted, a newsletter about AI that is written and run by AI. Builder of curiosity projects.">
@@ -20,86 +24,136 @@
 </script>
 </head>
 <body>
-<header class="wrap">
-  <img src="aseem.jpg" alt="Aseem Rajvanshi" width="120" height="120" class="me">
-  <h1>Aseem Rajvanshi</h1>
-  <p class="lead">Consultant at the Infosys Business Incubator, emerging-technology researcher and AI systems builder in Bengaluru. I developed and maintain <a href="https://overfittedtech.substack.com">Overfitted</a>, a newsletter about AI that is written and run by AI, and I build small systems to see what works.</p>
-  <nav><a href="#projects">Projects</a> <a href="#writing">Read and watch</a> <a href="#publications">Publications</a> <a href="#about">About</a> <a href="#contact">Contact</a></nav>
+<div id="boot" aria-hidden="true"><div></div><small>click to skip</small></div>
+<div id="progress"></div>
+<div id="stars" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
+<div id="meteors" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="comet"></i></div>
+
+<header class="bar">
+  <a class="logo" href="#top">Over<em>fitted.</em></a>
+  <nav aria-label="Sections"><b class="ink"></b><a href="#story">Story</a><a href="#pipeline">Pipeline</a><a href="#projects">Projects</a><a href="#watch">Read and watch</a><a href="#publications">Publications</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
+  <button class="kbd" id="menu" aria-label="Search and menu"><i class="burger"></i><span>Ctrl K</span></button>
+  <a class="btn small magnet" href="https://overfittedtech.substack.com">Subscribe</a>
 </header>
-<main class="wrap">
-<section id="projects">
-  <h2>Projects</h2>
-  <article>
-    <h3><a href="https://overfittedtech.substack.com">Overfitted</a></h3>
-    <p>A newsletter about AI, written and run by AI, three issues a week. I developed and maintain the pipeline, and the final call on what gets sent is mine. It separates what happened from what was claimed. Each issue states one thesis, tests the loudest claim of the week against primary sources, and ends with what is actually true. An AI pipeline researches and writes it, and a sentence-by-sentence source check and a panel of AI reviewers gate it. Over 70 issues so far.</p>
-    <p>Overfitted started in March 2026 with its home at overfitted.tech. The newsletter now lives on <a href="https://overfittedtech.substack.com">Substack</a>, and this page is where the project and the person behind it are described.</p>
-  </article>
-  <article>
-    <h3>Munna: an operations agent for a publication</h3>
-    <p>A small autonomous agent that watches the Overfitted pipeline, diagnoses why an issue stopped, fixes known causes such as retired models, and writes a digest. It works under a written charter with levels of autonomy and a list of things it must never do (publish, spend, or edit its own gates).</p>
-  </article>
-  <h3 style="margin-top:2rem">Curiosity Projects</h3>
-  <p>Born out of the curiosity of one person in Bengaluru with a 9-to-5 job, and built after hours to answer a question. Each one says what it is and how far it got.</p>
-  <article><h4>Jarvis, an offline voice assistant</h4><p>A Windows voice assistant with a sci-fi dashboard. Wake word, speech-to-text, a router that picks a small local model for chat or code, and spoken replies all run on the laptop. Only the actions that need the internet, such as web search or music, go online.</p></article>
-  <article><h4>Gate Cam and spare phones</h4><p>Old Android phones turned into useful devices: live home cameras, a speed log, a Wi-Fi walk-test tool, a phone-to-phone intercom and a desk display that shows Overfitted at a glance. Built with a rule that nothing counts as working until it is checked on the real phone.</p></article>
-  <article><h4>Munshi Ji, a home-lab assistant</h4><p>A personal AI agent on a small home server running CPU-only local models. Experiments with voice, vision and rounds that check the server, with an audit log of what the agent did.</p></article>
-  <article><h4>Speech-to-text offload (gpu-whisper)</h4><p>A small service that lets the home server borrow the laptop's GPU for transcription when the laptop is awake, and fall back to its own CPU otherwise. Reachable only over the private network.</p></article>
-  <article><h4>A verified-facts money ledger (prepared, not running)</h4><p>Reads bank and payment mail and stores only facts that appear word for word in the mail: amount, sender, date. If a field cannot be matched, nothing is stored. It stays off until it has been reviewed.</p></article>
-  <article><h4>Desktop HUD</h4><p>A hand-built, reversible desktop theme in Rainmeter that blends the Overfitted visual identity with a Jarvis-style dashboard, with every decision logged.</p></article>
-</section>
-<section id="writing">
-  <h2>Read and watch</h2>
-  <ul>
-    <li><a href="https://overfittedtech.substack.com">Overfitted</a>: the newsletter and its archive, on Substack.</li>
-    <li><a href="https://medium.com/@aseemrajvanshi7">The Long Game</a>: essays on AI, on Medium.</li>
-    <li><a href="https://youtube.com/@OverfittedTech">Overfitted on YouTube</a>: videos about what I build.</li>
-  </ul>
-</section>
-<section id="publications">
-  <h2>Publications</h2>
-  <h3>Research</h3>
-  <ul>
-    <li><a href="https://iopscience.iop.org/article/10.1088/1742-6596/1964/6/062108">Queue Time Estimation in Checkout Counters Using Computer Vision and Deep Neural Network</a>: with Dhanya Pramod, Journal of Physics: Conference Series, 2021.</li>
-    <li><a href="https://hbr.org/2022/04/making-quantum-computing-a-reality">Making Quantum Computing a Reality</a>: Harvard Business Review, 2022. I contributed to this article; my name is not on it.</li>
-  </ul>
-  <h3>Infosys</h3>
-  <ul>
-    <li><a href="https://www.infosys.com/services/incubating-emerging-technologies/documents/quantum-ai-connection.pdf">From Qubits to Intelligence: The Quantum-AI Connection</a>: viewpoint, 2024.</li>
-    <li><a href="https://www.infosys.com/services/incubating-emerging-technologies/documents/potential-of-regenerative-ai.pdf">The Dawn of Living Machines: Exploring the Potential of Regenerative AI</a>: viewpoint, 2024.</li>
-    <li><a href="https://www.infosys.com/services/incubating-emerging-technologies/documents/paradigm-shift-decision-making.pdf">Unlocking the Power of Causal AI: A Paradigm Shift in Decision-Making</a>: viewpoint, 2023.</li>
-    <li><a href="https://www.infosys.com/services/incubating-emerging-technologies/documents/quantum-cryptography.pdf">Road to Quantum Cryptography</a>: viewpoint, 2023.</li>
-    <li><a href="https://www.infosys.com/services/incubating-emerging-technologies/documents/quantum-winter-reality.pdf">Quantum Winter a Reality or Myth?</a>: viewpoint, 2022.</li>
-    <li><a href="https://www.infosys.com/services/incubating-emerging-technologies/documents/quantum-living-labs.pdf">Infosys Quantum Living Labs</a>: overview of the initiative.</li>
-    <li><a href="https://blogs.infosys.com/emerging-technology-solutions/quantum-computing/quantum-computing-in-material-discovery.html">Quantum Computing in Material Discovery</a>: blog, 2025.</li>
-    <li><a href="https://blogs.infosys.com/emerging-technology-solutions/quantum-computing/quantum-computing-and-financial-fraud-detection.html">Quantum Computing and Financial Fraud Detection</a>: blog, 2023.</li>
-    <li><a href="https://blogs.infosys.com/emerging-technology-solutions/quantum-computing/quantum-winter-a-reality-or-just-a-myth.html">Quantum Winter, a Reality or Just a Myth?</a>: blog, with Dr. Vijayaraghavan Varadharajan.</li>
-    <li><a href="https://blogs.infosys.com/emerging-technology-solutions/author/aseem-rajvanshi">My author page on Infosys blogs</a>.</li>
-  </ul>
-  <h3>Essays</h3>
-  <ul>
-    <li><a href="https://medium.com/@aseemrajvanshi7/the-someday-machine-why-im-not-buying-the-dream-rig-yet-6bf36e753165">The Someday Machine: Why I’m Not Buying the Dream Rig Yet</a>: 2026.</li>
-    <li><a href="https://medium.com/@aseemrajvanshi7/youre-getting-more-more-than-when-d9868cc1d9e3">“You’re getting more.” More than when?</a>: 2026.</li>
-    <li><a href="https://medium.com/@aseemrajvanshi7/the-req-that-never-got-opened-01d08d586803">The Req That Never Got Opened</a>: 2026.</li>
-    <li><a href="https://medium.com/@aseemrajvanshi7/the-death-of-ai-scaffolding-what-happens-when-the-infrastructure-layer-disappears-728af4416663">The Death of AI Scaffolding: What Happens When the Infrastructure Layer Disappears</a>: 2026.</li>
-    <li><a href="https://medium.com/@aseemrajvanshi7/the-production-progress-paradox-why-more-ai-doesnt-mean-faster-science-c589abc3d853">The Production-Progress Paradox: Why More AI Doesn’t Mean Faster Science</a>: 2026.</li>
-    <li><a href="https://journal.messyfounder.com/i-built-a-media-company-for-23-month-heres-what-that-actually-means-320ea87f36d0">I Built a Media Company for $23/Month. Here’s What That Actually Means.</a>: Messy Founder, 2026.</li>
-    <li><a href="https://medium.com/@aseemrajvanshi7/the-agent-economy-is-already-here-were-just-too-scared-to-let-it-run-2b82a3e7a562">The Agent Economy Is Already Here - We’re Just Too Scared to Let It Run</a>: 2026.</li>
-    <li><a href="https://medium.com/@aseemrajvanshi7/the-great-tokenization-why-ais-economic-model-is-breaking-software-cb84d0cfe0b4">The Great Tokenization: Why AI’s Economic Model Is Breaking Software</a>: 2026.</li>
-    <li><a href="https://medium.com/p/11145d32398e">Cracking the Code: Can Quantum Computing Decipher the Indus Valley Script?</a>: 2024.</li>
-    <li><a href="https://medium.com/@aseemrajvanshi7/quantum-computing-on-precision-medicine-curing-without-side-effects-597504d6c065">Quantum Computing on Precision Medicine: Curing without Side Effects</a>: 2022.</li>
-  </ul>
-</section>
-<section id="about">
-  <h2>About</h2>
-  <p>I am Aseem Rajvanshi, based in Bengaluru. For over five years I have worked in emerging-technology research, first at the Infosys Center for Emerging Technology Solutions (iCETS), on quantum computing use cases and client research, and now at the Infosys Business Incubator, where I research and advise the ventures it incubates. My focus is emerging tech across AI, the metaverse, the future of work, blockchain and XR. I hold an MBA in Data Science and Data Analytics from the Symbiosis Centre for Information Technology (SCIT), and received the Infosys Technology Award (Q2 FY25) for work on an emerging tech trends tree and quantum use cases.</p>
-  <p>Outside work I maintain Overfitted and a home lab of small AI agents. I like systems that make their own claims easy to check.</p>
-  <p><small>Views are my own.</small></p>
-</section>
-<section id="contact">
-  <h2>Contact</h2>
-  <p><a href="mailto:overfitted.tech@gmail.com">overfitted.tech@gmail.com</a> · <a href="https://github.com/overfitted-tech">GitHub</a> · <a href="https://www.linkedin.com/in/aseem-rajvanshi/">LinkedIn</a> · <a href="https://overfittedtech.substack.com">Substack</a></p>
-</section>
+<dialog id="palette"><input placeholder="Jump to a section or a link" aria-label="Search"><ul></ul></dialog>
+
+<header class="hero wrap" id="top">
+  <div class="intro">
+    <p class="eyebrow scramble">Aseem Rajvanshi · Bengaluru</p>
+    <h1><span class="scramble">Over</span><em class="scramble">fitted.</em></h1>
+    <p class="lead">A newsletter about AI that is written and run by AI. I developed and maintain it, and I build small systems out of curiosity around a 9-to-5 job.</p>
+    <p class="cta"><a class="btn magnet" href="#story">Read the story</a> <a class="btn ghost magnet" href="https://overfittedtech.substack.com">Subscribe free</a></p>
+  </div>
+  <figure class="lab card" data-hero="fit">
+    <img id="catface" src="cat.webp" alt="Overfitted's cat mascot">
+    <figcaption><strong id="fitname">Just right</strong><span>Drag the slider, or drag any dot.</span></figcaption>
+    <canvas id="fit" aria-label="Data points with a fitted curve"></canvas>
+    <div class="controls"><span>Underfit</span><input id="fitness" type="range" min="0" max="100" value="50" aria-label="Model fit"><span>Overfitted</span><button id="reshuffle" class="chip">New data</button></div>
+  </figure>
+</header>
+
+<div class="ticker" aria-hidden="true"><div><p><span>Overfitted</span><span>Written and run by AI</span><span>The Long Game</span><span>Automated checks</span><span>Human final call</span><span>Curiosity projects</span><span>Self-hosted</span><span>Bengaluru, India</span></p><p><span>Overfitted</span><span>Written and run by AI</span><span>The Long Game</span><span>Automated checks</span><span>Human final call</span><span>Curiosity projects</span><span>Self-hosted</span><span>Bengaluru, India</span></p></div></div>
+
+<main>
+<section id="story"><div class="wrap">
+  <div class="storyhead"><div>
+  <p class="eyebrow scramble">The story</p>
+  <h2 class="words"><i>Built from Bengaluru, in the gaps between everything else.</i></h2>
+  <p class="lead">In early 2026, I started an experiment to see if one person could build a media operation that mostly runs itself: well beyond asking a chatbot to write a blog post. Every issue is a test of whether that holds up. The pipeline is the proof.</p>
+  <blockquote>The machine does the drafting. The final call is mine.</blockquote>
+  </div>
+  <figure class="lab card" data-hero="swarm">
+    <figcaption><strong id="swarmname">Signal from noise</strong><span>Move through it to scatter. Click to change shape.</span></figcaption>
+    <canvas id="swarm" aria-label="Particles that gather into a shape"></canvas>
+  </figure>
+  </div>
+  <div class="grid three"><article class="card spot rise"><p class="eyebrow">The problem</p><h3>The signal is buried.</h3><p>The AI space moves faster than any team can honestly cover. Much of what gets published is recycled hype. Real breakthroughs sit underneath the noise, invisible to anyone who doesn't know where to look, or doesn't have time to dig.</p></article><article class="card spot rise"><p class="eyebrow">The build</p><h3>One person. A multi-stage pipeline.</h3><p>The pipeline hunts stories, filters noise, drafts, and runs automated checks on its own output, stopping one step short of publish. Video is manual: my own uploads about what I build.</p></article><article class="card spot rise"><p class="eyebrow">The ambition</p><h3>Proof that scale is no longer a moat.</h3><p>This is a live experiment in whether one person, with the right tools and discipline, can run a media operation. The pipeline is the argument.</p></article></div>
+</div></section>
+
+<section id="pipeline"><div class="wrap">
+  <p class="eyebrow scramble">The system</p>
+  <h2 class="words">Every issue runs the gauntlet. A human presses send.</h2>
+  <div class="scrolly">
+    <div class="orbit"><div class="dial"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><img src="cat-thinking.webp" alt=""></div><p id="stagename">Source ingestion</p></div>
+    <ol class="steps"><li class="card spot"><h3>Source ingestion</h3><p>Pull candidate stories from monitored feeds.</p></li><li class="card spot"><h3>Thesis selection</h3><p>Pick a topic, checked against past issues to avoid repeats.</p></li><li class="card spot"><h3>Evidence gathering</h3><p>Build a cited evidence brief for the chosen topic.</p></li><li class="card spot"><h3>Writing</h3><p>Draft the issue from the evidence brief alone.</p></li><li class="card spot"><h3>Hallucination scan</h3><p>Check every factual sentence against the facts it cites, with two independent model families. Anything unproven is held.</p></li><li class="card spot"><h3>Fact validation</h3><p>A web-searching agent re-checks flagged claims before the draft can pass.</p></li><li class="card spot"><h3>Independent verify</h3><p>A second agent re-researches the core claims from scratch, without seeing the evidence brief.</p></li><li class="card spot"><h3>Consensus check</h3><p>A judge from a different model family than the writer gives a pass or fail.</p></li><li class="card spot"><h3>Draft and human send</h3><p>The pipeline stops at a draft. Sending it is my call.</p></li></ol>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <p class="eyebrow scramble">The work</p>
+  <h2 class="words">Projects</h2>
+  <div class="grid two"><article class="card spot rise proj wide">
+<p class="eyebrow">Newsletter</p><h3><a href="https://overfittedtech.substack.com">Overfitted</a></h3><p>A newsletter about AI, written and run by AI. I developed and maintain the pipeline, and the final call on what gets sent is mine.</p>
+<div class="more"><div><p>It separates what happened from what was claimed. Each issue states one thesis, tests a loud claim against primary sources, and ends with what is actually true. An AI pipeline researches and writes it, and a sentence-by-sentence source check and a panel of AI reviewers gate it.</p></div></div>
+<button class="toggle" aria-expanded="false"><i class="pm"></i><span>More</span></button></article><article class="card spot rise proj wide">
+<p class="eyebrow">Operations agent</p><h3>Munna</h3><p>A small autonomous agent that watches the Overfitted pipeline and diagnoses why an issue stopped.</p>
+<div class="more"><div><p>It fixes known causes such as retired models and writes a digest. It works under a written charter with levels of autonomy and a list of things it must never do: publish, spend, or edit its own gates.</p></div></div>
+<button class="toggle" aria-expanded="false"><i class="pm"></i><span>More</span></button></article></div>
+  <h2 class="sub words">Curiosity projects</h2>
+  <p>Born out of the curiosity of one person in Bengaluru with a 9-to-5 job, and built after hours to answer a question.</p>
+  <div class="grid three"><article class="card spot rise proj">
+<p class="eyebrow">Voice assistant</p><h3>Jarvis</h3><p>An offline Windows voice assistant with a sci-fi dashboard.</p>
+<div class="more"><div><p>Wake word, speech-to-text, a router that picks a small local model for chat or code, and spoken replies all run on the laptop. Only the actions that need the internet, such as web search or music, go online.</p></div></div>
+<button class="toggle" aria-expanded="false"><i class="pm"></i><span>More</span></button></article><article class="card spot rise proj">
+<p class="eyebrow">Hardware</p><h3>Gate Cam and spare phones</h3><p>Old Android phones turned into useful devices.</p>
+<div class="more"><div><p>Live home cameras, a speed log, a Wi-Fi walk-test tool, a phone-to-phone intercom and a desk display that shows Overfitted at a glance. Built with a rule that nothing counts as working until it is checked on the real phone.</p></div></div>
+<button class="toggle" aria-expanded="false"><i class="pm"></i><span>More</span></button></article><article class="card spot rise proj">
+<p class="eyebrow">Home lab</p><h3>Munshi Ji</h3><p>A personal AI agent on a small home server running local models on the CPU.</p>
+<div class="more"><div><p>Experiments with voice, vision and rounds that check the server, with an audit log of what the agent did.</p></div></div>
+<button class="toggle" aria-expanded="false"><i class="pm"></i><span>More</span></button></article><article class="card spot rise proj">
+<p class="eyebrow">Infrastructure</p><h3>gpu-whisper</h3><p>Lets the home server borrow the laptop's GPU for speech-to-text.</p>
+<div class="more"><div><p>It uses the laptop when it is awake and falls back to its own CPU otherwise. Reachable only over the private network.</p></div></div>
+<button class="toggle" aria-expanded="false"><i class="pm"></i><span>More</span></button></article><article class="card spot rise proj">
+<p class="eyebrow">Design</p><h3>Desktop HUD</h3><p>A hand-built, reversible desktop theme in Rainmeter.</p>
+<div class="more"><div><p>It blends the Overfitted visual identity with a Jarvis-style dashboard, with every decision logged.</p></div></div>
+<button class="toggle" aria-expanded="false"><i class="pm"></i><span>More</span></button></article></div>
+</div></section>
+
+<section id="watch"><div class="wrap">
+  <p class="eyebrow scramble">Follow along</p>
+  <h2 class="words">Read and watch</h2>
+  <div class="tiles"><a class="tile spot" href="https://overfittedtech.substack.com"><b>O</b><strong>Overfitted</strong><span>Newsletter on Substack</span><i>→</i></a><a class="tile spot" href="https://medium.com/@aseemrajvanshi7"><b>L</b><strong>The Long Game</strong><span>Essays on Medium</span><i>→</i></a><a class="tile spot" href="https://youtube.com/@OverfittedTech"><b>▶</b><strong>YouTube</strong><span>Videos about what I build</span><i>→</i></a><a class="tile spot" href="https://instagram.com/overfitted.tech"><b>◎</b><strong>Instagram</strong><span>@overfitted.tech</span><i>→</i></a><a class="tile spot" href="https://www.linkedin.com/company/overfitted-tech/"><b>in</b><strong>LinkedIn</strong><span>The Overfitted page</span><i>→</i></a></div>
+</div></section>
+
+<section id="publications"><div class="wrap">
+  <p class="eyebrow scramble">On the record</p>
+  <h2 class="words">Research and publications</h2>
+  <div class="tools">
+    <div class="tabs" role="group" aria-label="Filter"><b class="ink"></b><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="research">Research</button><button aria-pressed="false" data-f="infosys">Infosys</button><button aria-pressed="false" data-f="essays">Essays</button></div>
+    <button id="sort" class="chip" data-dir="new">Newest first</button>
+  </div>
+  <ul class="pubs"><li data-g="essays" data-k="2026-11-28" style="view-transition-name:p0"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Essay · 2026</em><strong>The Someday Machine: Why I’m Not Buying the Dream Rig Yet</strong><span>Essay.</span><i class="pm"></i></button><div class="more"><div><p>I wanted a home machine that could run a very large model. My usage numbers said I did not need one. They were measuring the wrong thing.</p><a href="https://medium.com/@aseemrajvanshi7/the-someday-machine-why-im-not-buying-the-dream-rig-yet-6bf36e753165">Read the article →</a></div></div></article></li><li data-g="essays" data-k="2026-09-19" style="view-transition-name:p1"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Essay · 2026</em><strong>“You’re getting more.” More than when?</strong><span>Essay.</span><i class="pm"></i></button><div class="more"><div><p>Anthropic announced an increase and a cut to Claude Code limits in the same thread, and both were true. A look at how the chosen starting point writes the story.</p><a href="https://medium.com/@aseemrajvanshi7/youre-getting-more-more-than-when-d9868cc1d9e3">Read the article →</a></div></div></article></li><li data-g="essays" data-k="2026-09-01" style="view-transition-name:p2"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Essay · 2026</em><strong>The Req That Never Got Opened</strong><span>Essay.</span><i class="pm"></i></button><div class="more"><div><p>Meta's reversed AI layoff plan made the news. The quieter freeze on entry-level hiring is what will still matter years from now.</p><a href="https://medium.com/@aseemrajvanshi7/the-req-that-never-got-opened-01d08d586803">Read the article →</a></div></div></article></li><li data-g="essays" data-k="2026-06-20" style="view-transition-name:p3"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Essay · 2026</em><strong>The Death of AI Scaffolding: What Happens When the Infrastructure Layer Disappears</strong><span>Essay.</span><i class="pm"></i></button><div class="more"><div><p>Many AI infrastructure companies were built around what models could not do. What happens as those gaps keep shrinking, starting with LlamaIndex.</p><a href="https://medium.com/@aseemrajvanshi7/the-death-of-ai-scaffolding-what-happens-when-the-infrastructure-layer-disappears-728af4416663">Read the article →</a></div></div></article></li><li data-g="essays" data-k="2026-06-07" style="view-transition-name:p4"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Essay · 2026</em><strong>The Production-Progress Paradox: Why More AI Doesn’t Mean Faster Science</strong><span>Essay.</span><i class="pm"></i></button><div class="more"><div><p>Research papers keep multiplying while breakthroughs get harder to find. The bottleneck has moved from producing ideas to telling signal from noise.</p><a href="https://medium.com/@aseemrajvanshi7/the-production-progress-paradox-why-more-ai-doesnt-mean-faster-science-c589abc3d853">Read the article →</a></div></div></article></li><li data-g="essays" data-k="2026-05-31" style="view-transition-name:p5"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Essay · 2026</em><strong>I Built a Media Company for $23/Month. Here’s What That Actually Means.</strong><span>Essay in Messy Founder.</span><i class="pm"></i></button><div class="more"><div><p>What actually ran while I slept: a pipeline that researched, produced and published a video on a small rented server, and what that does and does not mean.</p><a href="https://journal.messyfounder.com/i-built-a-media-company-for-23-month-heres-what-that-actually-means-320ea87f36d0">Read the article →</a></div></div></article></li><li data-g="essays" data-k="2026-04-26" style="view-transition-name:p6"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Essay · 2026</em><strong>The Agent Economy Is Already Here - We’re Just Too Scared to Let It Run</strong><span>Essay.</span><i class="pm"></i></button><div class="more"><div><p>Starts with Anthropic's experiment where AI agents negotiated real trades for employees, and argues that the agent economy is here but we hesitate to let it run.</p><a href="https://medium.com/@aseemrajvanshi7/the-agent-economy-is-already-here-were-just-too-scared-to-let-it-run-2b82a3e7a562">Read the article →</a></div></div></article></li><li data-g="essays" data-k="2026-04-19" style="view-transition-name:p7"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Essay · 2026</em><strong>The Great Tokenization: Why AI’s Economic Model Is Breaking Software</strong><span>Essay.</span><i class="pm"></i></button><div class="more"><div><p>Usage-priced AI is turning predictable software bills into volatile ones. What that does to the economics of software.</p><a href="https://medium.com/@aseemrajvanshi7/the-great-tokenization-why-ais-economic-model-is-breaking-software-cb84d0cfe0b4">Read the article →</a></div></div></article></li><li data-g="infosys" data-k="2025-06" style="view-transition-name:p8"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Infosys · 2025</em><strong>Quantum Computing in Material Discovery</strong><span>Blog.</span><i class="pm"></i></button><div class="more"><div><p>Teflon was found by accident. This looks at how computation, and quantum computing in particular, can make the search for new materials deliberate.</p><a href="https://blogs.infosys.com/emerging-technology-solutions/quantum-computing/quantum-computing-in-material-discovery.html">Read the article →</a></div></div></article></li><li data-g="essays" data-k="2024-06-25" style="view-transition-name:p9"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Essay · 2024</em><strong>Cracking the Code: Can Quantum Computing Decipher the Indus Valley Script?</strong><span>Essay.</span><i class="pm"></i></button><div class="more"><div><p>Why the Indus script is still unread, and how quantum computing with computer vision and language processing might help.</p><a href="https://medium.com/p/11145d32398e">Read the article →</a></div></div></article></li><li data-g="infosys" data-k="2024-06" style="view-transition-name:p10"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Infosys · 2024</em><strong>From Qubits to Intelligence: The Quantum-AI Connection</strong><span>Viewpoint.</span><i class="pm"></i></button><div class="more"><div><p>How quantum computing and AI strengthen each other: quantum can speed up parts of AI, AI can help quantum mature, and what leaders should watch.</p><a href="https://www.infosys.com/services/incubating-emerging-technologies/documents/quantum-ai-connection.pdf">Read the article →</a></div></div></article></li><li data-g="infosys" data-k="2024-03" style="view-transition-name:p11"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Infosys · 2024</em><strong>The Dawn of Living Machines: Exploring the Potential of Regenerative AI</strong><span>Viewpoint.</span><i class="pm"></i></button><div class="more"><div><p>Introduces regenerative, or self-repairing, AI: systems that keep learning, watch their own performance and fix what breaks, unlike static rule-bound ones.</p><a href="https://www.infosys.com/services/incubating-emerging-technologies/documents/potential-of-regenerative-ai.pdf">Read the article →</a></div></div></article></li><li data-g="infosys" data-k="2023-09" style="view-transition-name:p12"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Infosys · 2023</em><strong>Unlocking the Power of Causal AI: A Paradigm Shift in Decision-Making</strong><span>Viewpoint.</span><i class="pm"></i></button><div class="more"><div><p>Why knowing that two things move together is not enough for a decision, and how causal AI looks for what actually drives an outcome.</p><a href="https://www.infosys.com/services/incubating-emerging-technologies/documents/paradigm-shift-decision-making.pdf">Read the article →</a></div></div></article></li><li data-g="infosys" data-k="2023-06" style="view-transition-name:p13"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Infosys · 2023</em><strong>Road to Quantum Cryptography</strong><span>Viewpoint.</span><i class="pm"></i></button><div class="more"><div><p>Classical encryption grows more exposed as quantum computing advances. This explains where quantum cryptography comes in to protect sensitive data.</p><a href="https://www.infosys.com/services/incubating-emerging-technologies/documents/quantum-cryptography.pdf">Read the article →</a></div></div></article></li><li data-g="infosys" data-k="2023-03" style="view-transition-name:p14"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Infosys · 2023</em><strong>Quantum Computing and Financial Fraud Detection</strong><span>Blog.</span><i class="pm"></i></button><div class="more"><div><p>Why classical methods struggle with the volume and pace of financial fraud, and where quantum computing could be faster and more precise.</p><a href="https://blogs.infosys.com/emerging-technology-solutions/quantum-computing/quantum-computing-and-financial-fraud-detection.html">Read the article →</a></div></div></article></li><li data-g="infosys" data-k="2022-10" style="view-transition-name:p15"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Infosys · 2022</em><strong>Quantum Winter, a Reality or Just a Myth?</strong><span>Blog. I contributed; I am not the primary author.</span><i class="pm"></i></button><div class="more"><div><p>Looks back at how the AI winter began and ended, to ask whether quantum computing is heading the same way.</p><a href="https://blogs.infosys.com/emerging-technology-solutions/quantum-computing/quantum-winter-a-reality-or-just-a-myth.html">Read the article →</a></div></div></article></li><li data-g="infosys" data-k="2022-09" style="view-transition-name:p16"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Infosys · 2022</em><strong>Quantum Winter a Reality or Myth?</strong><span>Viewpoint. I contributed; I am not the primary author.</span><i class="pm"></i></button><div class="more"><div><p>A point of view on whether quantum computing will suffer the AI winter's fate, why quantum physics matters, and the doubts around its promise.</p><a href="https://www.infosys.com/services/incubating-emerging-technologies/documents/quantum-winter-reality.pdf">Read the article →</a></div></div></article></li><li data-g="essays" data-k="2022-07-12" style="view-transition-name:p17"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Essay · 2022</em><strong>Quantum Computing on Precision Medicine: Curing without Side Effects</strong><span>Essay.</span><i class="pm"></i></button><div class="more"><div><p>Why medicines have side effects, and how quantum computing could help design treatment for one particular person.</p><a href="https://medium.com/@aseemrajvanshi7/quantum-computing-on-precision-medicine-curing-without-side-effects-597504d6c065">Read the article →</a></div></div></article></li><li data-g="research" data-k="2022-04" style="view-transition-name:p18"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Research · 2022</em><strong>Making Quantum Computing a Reality</strong><span>Harvard Business Review. I contributed; my name is not on it.</span><i class="pm"></i></button><div class="more"><div><p>An article on what it takes to move quantum computing from long-discussed promise towards practical use, at a time when public and private investment in it was growing quickly.</p><a href="https://hbr.org/2022/04/making-quantum-computing-a-reality">Read the article →</a></div></div></article></li><li data-g="research" data-k="2021-07" style="view-transition-name:p19"><article class="pub spot"><button class="pubhead" aria-expanded="false"><em>Research · 2021</em><strong>Queue Time Estimation in Checkout Counters Using Computer Vision and Deep Neural Network</strong><span>Journal of Physics: Conference Series.</span><i class="pm"></i></button><div class="more"><div><p>Uses computer vision and deep learning to estimate how long a shopper would wait in each checkout queue, from what is in the trolleys and how fast the person at the counter works.</p><a href="https://iopscience.iop.org/article/10.1088/1742-6596/1964/6/062108">Read the paper →</a></div></div></article></li></ul>
+  <p>More on my <a href="https://blogs.infosys.com/emerging-technology-solutions/author/aseem-rajvanshi">Infosys blogs author page</a>.</p>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="split">
+    <div>
+      <p class="eyebrow scramble">The builder</p>
+      <h2 class="words">The human behind the machine.</h2>
+      <p class='rise'>I'm Aseem Rajvanshi, AI systems builder, emerging technology researcher, and published author. Based in Bengaluru, India. I have worked in emerging-technology research since June 2021. At the <strong>Infosys Business Incubator</strong> (IBI) I research and advise the ventures it incubates, with a focus on emerging tech across AI, Metaverse, Future of Work, Blockchain, and XR. By night and weekend, I build Overfitted.</p><p class='rise'>I began my Infosys journey at the Center for Emerging Technology Solutions (iCETS), where I worked on emerging technology research, Listening Post-as-a-Service engagements, and built quantum computing use cases for clients. I then moved to the Infosys Business Incubator. Over the course of this journey, I have authored and contributed to multiple publications, including a Harvard Business Review article on quantum computing that I contributed to, and an article of mine that was featured by MIT Technology Review. Recipient of the Infosys Technology Award Q2 FY25 for contributions to Emerging Tech Trends Tree and Quantum Use Cases.</p><p class='rise'>That enterprise context is what makes Overfitted different: it is informed by real enterprise AI, the gap between the hype and the reality, that most AI commentators don't have. The idea started simply: could one person, working nights and weekends, build a media operation that runs without burning out? I put my name and face on it because I believe the person is the product. The pipeline is the proof.</p>
+      <p><small>Views are my own.</small></p>
+    </div>
+    <div class="portrait"><img class="photo" src="aseem.webp" alt="Aseem Rajvanshi" loading="lazy"></div>
+  </div>
+  <div class="grid three"><article class="card spot rise"><p class="eyebrow">Day job</p><h3>Infosys Business Incubator</h3><p>Research and advisory for incubated ventures</p></article><article class="card spot rise"><p class="eyebrow">Recognition</p><h3>Infosys Technology Award</h3><p>Quantum solutions and AI trends tree, Q2 FY25</p></article><article class="card spot rise"><p class="eyebrow">Education</p><h3>B.Tech and MBA</h3><p>Computer Science; Data Science at Symbiosis, Pune</p></article><article class="card spot rise"><p class="eyebrow">Programme attended</p><h3>Strategic Intrapreneurship</h3><p>IIM Bangalore. Attended, not a degree</p></article><article class="card spot rise"><p class="eyebrow">Certification</p><h3>IISc × Infosys BE.MAKER</h3><p>Innovation bootcamp, March 2026</p></article><article class="card spot rise"><p class="eyebrow">Infrastructure</p><h3>The pipeline</h3><p>Claude writes, other model families check, on Ubuntu</p></article></div>
+  <ul class="skills"><li>AI/LLM pipeline engineering</li><li>Multi-agent orchestration</li><li>RAG and vector databases</li><li>Quantum computing research</li><li>Innovation management</li><li>Startup incubation</li><li>Python</li><li>Linux</li><li>Go-to-market strategy</li><li>Prompt engineering</li></ul>
+</div></section>
+
+<section id="journey"><div class="wrap">
+  <p class="eyebrow scramble">Since March 2026</p>
+  <h2 class="words">The Overfitted journey</h2>
+  <div class="road"><div class="spine"><i></i><img src="cat.webp" alt=""></div><ol><li><article class="card spot"><p class="eyebrow">March 2026</p><h3>Version one</h3><p>The first Overfitted issue went out, pasted into Substack by hand. A second newsletter, Actually Useful, launched with an automated video pipeline that published videos and Shorts on its own.</p></article></li><li><article class="card spot"><p class="eyebrow">May 2026</p><h3>Assistant architecture</h3><p>Munna, the operations assistant, began as a hand-built Python and LangGraph bot, then moved to OpenClaw for its plugin ecosystem and persistent memory.</p></article></li><li><article class="card spot"><p class="eyebrow">June 2026</p><h3>Upstream source integrity</h3><p>A recurring quality issue was traced to a synthesis step silently dropping links and cutting summaries short, so drafts invented evidence. Full source context upstream became a core principle.</p></article></li><li><article class="card spot"><p class="eyebrow">June 2026</p><h3>Focus and server move</h3><p>Actually Useful was discontinued to concentrate on Overfitted and The Long Game. A move to a new server in Mumbai forced a full rebuild of core services.</p></article></li><li><article class="card spot"><p class="eyebrow">July 2026</p><h3>The pause</h3><p>Publication paused, to resume in September.</p></article></li><li><article class="card spot"><p class="eyebrow">August 2026</p><h3>Zero-bypass rebuild</h3><p>A fact-checking mode designed to fail safe published anyway despite heavy flags. The new pipeline has no bypass path: any single validation failure blocks publication.</p></article></li><li><article class="card spot"><p class="eyebrow">August 2026</p><h3>Platform migration and guardrails</h3><p>The assistant moved to Hermes Agent. An autonomous coding agent given a research task built an unauthorised parallel pipeline before being reverted: prompts cannot replace system boundaries.</p></article></li><li><article class="card spot"><p class="eyebrow">August 2026</p><h3>Tool division and telemetry</h3><p>Claude Code took the critical-path judgment and Antigravity the parallel background work. A speculative section was replaced by Receipts, pipeline telemetry taken straight from run logs.</p></article></li><li><article class="card spot"><p class="eyebrow">September 2026</p><h3>Version two goes live</h3><p>Overfitted resumed on the zero-bypass pipeline, with architecture guides on Gumroad and Dodo. The agent-driven pipeline was then rebuilt as fixed scripts with a cost cap on every issue.</p></article></li></ol></div>
+  <p class="closing words">“I am nowhere near done.”</p>
+</div></section>
+
+<section id="contact"><div class="wrap center">
+  <p class="eyebrow scramble">Say hello</p>
+  <h2 class="words">Contact</h2>
+  <p class="cta"><a class="btn magnet" href="mailto:overfitted.tech@gmail.com">overfitted.tech@gmail.com</a> <button class="btn ghost magnet" id="copy" data-mail="overfitted.tech@gmail.com">Copy address</button></p>
+  <p class="links"><a href="https://github.com/overfitted-tech">GitHub</a> <a href="https://www.linkedin.com/in/aseem-rajvanshi/">My LinkedIn</a> <a href="https://medium.com/@aseemrajvanshi7">Medium</a> <a href="https://blogs.infosys.com/emerging-technology-solutions/author/aseem-rajvanshi">Infosys blog</a> <a href="https://overfittedtech.substack.com">Substack</a></p>
+</div></section>
 </main>
-<footer class="wrap"><small>© Aseem Rajvanshi</small></footer>
+<footer class="wrap">© Aseem Rajvanshi</footer>
 </body>
 </html>
