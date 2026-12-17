@@ -211,3 +211,5 @@ dialog[open]{animation:grow .22s var(--ease);transform-origin:80% 0}@keyframes g
 .btn.done{animation:done .5s var(--ease)}@keyframes done{40%{box-shadow:0 0 0 .7rem rgba(0,255,136,.22);scale:1.05}}
 @media(prefers-reduced-motion:reduce){.portrait .photo{clip-path:none}#stars canvas+canvas{opacity:1}}
 @media(max-width:860px){#swarm{height:19rem}}
+
+.sub-page{max-width:64rem;padding-top:2rem;padding-bottom:2rem}.sub-page h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.1}.sub-page h2{font-size:1.2rem}.sub-page img{width:100%;height:auto;border-radius:.7rem}.sub-page h3 a{color:var(--ink);text-decoration:none}.sub-page h3 a:hover{color:var(--acc)}@media(max-width:700px){.sub-page .grid.two{grid-template-columns:1fr}}
